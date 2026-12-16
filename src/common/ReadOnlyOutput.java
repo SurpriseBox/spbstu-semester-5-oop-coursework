@@ -13,7 +13,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
-public final class ReadOnlyOutput extends JPanel implements TextOutput {
+public final class ReadOnlyOutput extends JPanel implements Appendable {
     private final JTextArea area = new JTextArea();
 
     public ReadOnlyOutput() {
@@ -29,7 +29,33 @@ public final class ReadOnlyOutput extends JPanel implements TextOutput {
     }
 
     @Override
-    public void print(String text) {
+    public ReadOnlyOutput append(CharSequence sequence) {
+        appendText(sequence == null ? "" : sequence.toString());
+        return this;
+    }
+
+    @Override
+    public ReadOnlyOutput append(CharSequence sequence, int start, int end) {
+        CharSequence text = sequence == null ? "" : sequence;
+        appendText(text.subSequence(start, end).toString());
+        return this;
+    }
+
+    @Override
+    public ReadOnlyOutput append(char c) {
+        appendText(String.valueOf(c));
+        return this;
+    }
+
+    public void println(String text) {
+        append(text).append(System.lineSeparator());
+    }
+
+    public void printf(String format, Object... args) {
+        append(String.format(format, args));
+    }
+
+    private void appendText(String text) {
         Runnable append = () -> {
             area.append(text);
             area.setCaretPosition(area.getDocument().getLength());
@@ -67,7 +93,7 @@ public final class ReadOnlyOutput extends JPanel implements TextOutput {
                 if (buffer.size() == 0) {
                     return;
                 }
-                print(buffer.toString(StandardCharsets.UTF_8));
+                append(buffer.toString(StandardCharsets.UTF_8));
                 buffer.reset();
             }
         };
