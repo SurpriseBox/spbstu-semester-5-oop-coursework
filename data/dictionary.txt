@@ -1,0 +1,59 @@
+good | хороший
+old | старый
+new | новый
+big | большой
+small | маленький
+red | красный
+good morning | доброе утро
+good night | спокойной ночи
+thank you | спасибо
+see you | до встречи
+
+cat | кот
+house | дом
+old house | старый дом
+book | книга
+red book | красная книга
+water | вода
+man | человек
+woman | женщина
+child | ребёнок
+friend | друг
+day | день
+night | ночь
+city | город
+road | дорога
+door | дверь
+table | стол
+hand | рука
+
+look | смотреть
+look forward | ожидать
+open | открыть
+close | закрыть
+come | приходить
+go | идти
+take | брать
+give | давать
+read | читать
+write | писать
+eat | есть
+drink | пить
+sleep | спать
+run | бежать
+walk | идти пешком
+go for a walk | идти на прогулку
+
+see you later | до скорой встречи
+thank you very much | большое спасибо
+good day | добрый день
+good friend | хороший друг
+old friend | старый друг
+old man | старый человек
+come in | входить
+come back | возвращаться
+go home | идти домой
+go to sleep | ложиться спать
+take a book | взять книгу
+read a book | читать книгу
+drink water | пить воду
